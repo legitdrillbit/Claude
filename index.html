@@ -3,33 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Site</title>
+<title>Leif Bradley</title>
+<meta name="description" content="Photography by Leif Bradley.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1><a href="index.html">My Site</a></h1>
+<header class="side">
+<h1><a href="index.html">Leif Bradley</a></h1>
+<p class="tag">Photography</p>
+<nav>
+<a href="index.html" aria-current="page">Index</a>
+<p class="label">Series</p>
+<a href="series-one.html">Series One</a>
+<a href="series-two.html">Series Two</a>
+<a href="series-three.html">Series Three</a>
+<p class="label">&nbsp;</p>
+<a href="info.html">Info</a>
+<a href="mailto:hello@leifbradley.com">Email</a>
+</nav>
+<p class="foot">&copy; 2026 Leif Bradley</p>
+</header>
 
-<p>
-<a href="index.html">Home</a> |
-<a href="about.html">About</a> |
-<a href="links.html">Links</a> |
-<a href="contact.html">Contact</a>
-</p>
-
-<hr>
-
-<h2>Welcome</h2>
-<p>This is a plain HTML website. No styling, no bullet points, no dropdown menus. Just text and links.</p>
-
-<h2>Latest</h2>
-<p>
-<a href="about.html">Read about this site</a><br>
-<a href="links.html">See some useful links</a><br>
-<a href="contact.html">Get in touch</a>
-</p>
-
-<hr>
-<p><small>Made with plain HTML.</small></p>
+<main>
+<div class="grid">
+<a href="series-one.html">
+<div class="thumb"><img src="images/placeholder-a.svg" alt="Series One, cover image"></div>
+<p class="cap"><b>Series One</b>, 2026</p>
+</a>
+<a href="series-two.html">
+<div class="thumb"><img src="images/placeholder-e.svg" alt="Series Two, cover image"></div>
+<p class="cap"><b>Series Two</b>, 2025</p>
+</a>
+<a href="series-three.html">
+<div class="thumb"><img src="images/placeholder-d.svg" alt="Series Three, cover image"></div>
+<p class="cap"><b>Series Three</b>, 2024</p>
+</a>
+</div>
+</main>
 
 </body>
 </html>
