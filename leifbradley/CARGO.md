@@ -10,7 +10,7 @@ Open your site's **Custom CSS** editor and paste in all of `style.css`.
 
 ## 2. Name in the top left
 Put "Leif Bradley" in Cargo's site header (or make a page pinned to the *top*, set to *fixed*), aligned left, and link it to the homepage.
-The `.top` rule in `style.css` shows the look: large, bold and not underlined, in the `--name` colour.
+The `.top` rule in `style.css` shows the look: large, bold and underlined, in the `--name` colour.
 
 ## 3. Pages
 Make one Cargo page for each file: `index`, `nova`, `editorial`, `repertoire` and `cv`.
