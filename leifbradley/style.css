@@ -1,7 +1,7 @@
 /*
   Leif Bradley — photography
   Plain-HTML look: Times New Roman, all lowercase, blue underlined links.
-  The name sits top left in indigo, italic and underlined.
+  The name sits top left in indigo, large and underlined.
   Project pages show one photo at a time (see viewer.js).
   In Cargo: paste everything below into Design > Custom CSS.
 */
@@ -50,9 +50,10 @@ img { display: block; max-width: 100%; height: auto; }
 
 .top {
   padding: var(--gap);
-  font-size: 2em;
-  font-weight: bold;
-  font-style: italic;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 3em;
+  font-weight: normal;
+  font-style: normal;
   line-height: 1.1;
 }
 .top a, .top a:visited { color: var(--name); text-decoration: underline; }
@@ -150,5 +151,5 @@ body.project .top { flex: none; }
 
 @media (max-width: 640px) {
   :root { --gap: 16px; }
-  .top { font-size: 1.7em; }
+  .top { font-size: 2.4em; }
 }
