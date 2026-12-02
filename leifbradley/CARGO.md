@@ -8,9 +8,9 @@ Cargo moves its menus around now and then, so the names below may be slightly di
 ## 1. Styles
 Open your site's **Custom CSS** editor and paste in all of `style.css`.
 
-## 2. Name in the top right
-Put "Leif Bradley" in Cargo's site header (or make a page pinned to the *top*, set to *fixed*), aligned right, and link it to the homepage.
-The `.top` rule in `style.css` shows the look: bold, black and not underlined.
+## 2. Name in the top left
+Put "Leif Bradley" in Cargo's site header (or make a page pinned to the *top*, set to *fixed*), aligned left, and link it to the homepage.
+The `.top` rule in `style.css` shows the look: large, bold and not underlined, in the `--name` colour.
 
 ## 3. Pages
 Make one Cargo page for each file: `index`, `nova`, `editorial`, `repertoire` and `cv`.
