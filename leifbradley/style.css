@@ -1,7 +1,7 @@
 /*
   Leif Bradley — photography
   Plain-HTML look (browser serif, underlined links, rules),
-  with a sidebar + image layout. No JavaScript.
+  with the name top right and a plain project list. No JavaScript.
   In Cargo: paste everything below into Design > Custom CSS.
 */
 
@@ -12,7 +12,6 @@
   --visited: #551a8b;
   --rule: #999;
   --bg: #fff;
-  --side: 220px;
   --gap: 24px;
 }
 
@@ -38,66 +37,28 @@ hr {
 
 img { display: block; max-width: 100%; height: auto; }
 
-/* ---------- Sidebar ---------- */
+/* ---------- Header: name top right ---------- */
 
-.side {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: var(--side);
-  height: 100vh;
+.top {
   padding: var(--gap);
-  overflow-y: auto;
-}
-
-.side h1 {
-  font-size: 1.15em;
+  text-align: right;
   font-weight: bold;
-  margin: 0 0 0.2em;
 }
-.side h1 a, .side h1 a:visited { color: var(--text); text-decoration: none; }
-
-.side .tag { margin: 0; color: var(--muted); font-style: italic; }
-
-.side nav { margin-top: 1.4em; }
-.side nav a { display: block; }
-.side nav .label { color: var(--muted); margin: 1em 0 0.2em; }
-.side nav a[aria-current="page"] { color: var(--text); text-decoration: none; }
-.side nav a[aria-current="page"]::before { content: "\2192\00a0"; }
-
-.side .foot { margin-top: 2em; font-size: 0.85em; color: var(--muted); }
+.top a, .top a:visited { color: var(--text); text-decoration: none; }
 
 /* ---------- Main column ---------- */
 
 main {
-  margin-left: var(--side);
-  padding: var(--gap) var(--gap) 4em;
+  padding: 0 var(--gap) 4em;
   max-width: 1300px;
 }
 
+/* Landing: plain list of projects */
+.list { margin: 0; line-height: 1.6; }
+
 main h2 { font-size: 1.15em; margin: 0 0 0.3em; }
-.meta { color: var(--muted); margin: 0 0 1em; }
-.lede { max-width: 36em; }
 
-/* Index: grid of series */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px var(--gap);
-}
-.grid a { text-decoration: none; color: var(--text); }
-.grid a:visited { color: var(--text); }
-.grid .thumb {
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #eee;
-}
-.grid .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.grid .cap { margin-top: 0.4em; }
-.grid .cap b { font-weight: normal; text-decoration: underline; color: var(--link); }
-.grid a:hover img { opacity: 0.85; }
-
-/* Series pages: stacked plates */
+/* Project pages: stacked plates */
 .plates figure { margin: 0 0 56px; }
 .plates img { max-height: 88vh; width: auto; }
 .plates figcaption { margin-top: 0.4em; font-size: 0.85em; color: var(--muted); }
@@ -110,31 +71,15 @@ main h2 { font-size: 1.15em; margin: 0 0 0.3em; }
 
 .pager { display: flex; justify-content: space-between; gap: 1em; }
 
-/* Info page */
-.info { max-width: 36em; }
-.info h3 { font-size: 1em; margin: 1.6em 0 0.3em; }
-.info p { margin: 0 0 0.8em; }
+/* CV page */
+.cv { max-width: 36em; }
+.cv h3 { font-size: 1em; margin: 1.6em 0 0.3em; }
+.cv p { margin: 0 0 0.8em; }
 
 /* ---------- Small screens ---------- */
 
-@media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 640px) {
   :root { --gap: 16px; }
-  .side {
-    position: static;
-    width: auto;
-    height: auto;
-    padding-bottom: 0;
-  }
-  .side nav { margin-top: 0.8em; }
-  .side nav a { display: inline; margin-right: 0.6em; }
-  .side nav .label, .side .foot { display: none; }
-  .side nav a[aria-current="page"]::before { content: ""; }
-  main { margin-left: 0; }
-  .grid { grid-template-columns: 1fr; }
   .plates .pair { grid-template-columns: 1fr; }
   .plates img { width: 100%; max-height: none; }
 }

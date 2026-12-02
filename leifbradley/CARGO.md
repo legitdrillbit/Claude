@@ -7,25 +7,21 @@ Cargo moves its menus around now and then, so the names below may be slightly di
 
 ## 1. Styles
 Open your site's **Custom CSS** editor and paste in all of `style.css`.
-In Cargo, the `.side`/`main` rules (the fixed sidebar) aren't needed, because Cargo handles that with a pinned page (step 2).
-The `.grid`, `.plates`, `.pair`, `.meta`, `.lede`, `.info` and `.pager` rules are the ones that matter inside Cargo pages.
 
-## 2. Sidebar → pinned page
-Make a page called "Nav" and paste in the contents of `<header class="side">` from any page.
-In the page settings, turn on **Pin** set to *left* and *fixed*, and make it show on every page.
-Remove the `aria-current` attributes. Cargo marks the active link with its own class, which you can style if you want the arrow.
+## 2. Name in the top right
+Put "Leif Bradley" in Cargo's site header (or make a page pinned to the *top*, set to *fixed*), aligned right, and link it to the homepage.
+The `.top` rule in `style.css` shows the look: bold, black and not underlined.
 
 ## 3. Pages
-Make one Cargo page per file: `index`, `series-one`, `series-two`, `series-three`, `info`.
+Make one Cargo page for each file: `index`, `nova`, `editorial`, `repertoire` and `cv`.
 In each page's HTML/code view, paste only what's inside `<main> … </main>`.
-Set the `index` page as the homepage.
-Change links from `series-one.html` to Cargo's page URLs (usually `/series-one`).
+Set `index` as the homepage.
+Change links like `nova.html` to Cargo's page URLs (usually `/nova`).
 
 ## 4. Photos
-Upload your real photos into each Cargo page, and replace the `images/placeholder-*.svg` tags with the uploaded images.
-- **Index:** one cover image per series inside its `<div class="thumb">`. It gets cropped to 4:5.
-- **Series pages:** one image per `<figure>`. Use `<figure class="pair">` for two images side by side.
-- Fill in `alt` text with a short description of each photo.
+Upload your photos into each project page, and replace the `images/placeholder-*.svg` tags with the uploaded images.
+Use one image per `<figure>`, or `<figure class="pair">` for two side by side.
+Fill in `alt` text with a short description of each photo.
 
 ## 5. Domain
 In Cargo's site settings, under **Domain**, add `leifbradley.com` (this needs a paid Cargo plan).
