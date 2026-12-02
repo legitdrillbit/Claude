@@ -7,9 +7,9 @@
 
 :root {
   --text: #000;
-  --name: #000;      /* colour of "Leif Bradley": any colour name or #hex code works */
+  --name: indigo;      /* colour of "Leif Bradley": any colour name or #hex code works */
   --muted: #555;
-  --link: #00e;
+  --link: royalblue;
   --visited: #551a8b;
   --rule: #999;
   --bg: #fff;
