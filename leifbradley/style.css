@@ -1,15 +1,17 @@
 /*
   Leif Bradley — photography
-  Plain-HTML look (browser serif, underlined links, rules),
-  with the name top left and a plain project list. No JavaScript.
+  Plain-HTML look: Times New Roman, all lowercase, blue underlined links.
+  The name sits top left in indigo, italic and underlined.
+  Project pages show one photo at a time (see viewer.js).
   In Cargo: paste everything below into Design > Custom CSS.
 */
 
 :root {
+  color-scheme: light;
   --text: #000;
-  --name: indigo;      /* colour of "Leif Bradley": any colour name or #hex code works */
+  --name: indigo;      /* colour of "leif bradley": any colour name or #hex code works */
   --muted: #555;
-  --link: royalblue;
+  --link: #00e;
   --visited: #551a8b;
   --rule: #999;
   --bg: #fff;
@@ -18,14 +20,19 @@
 
 * { box-sizing: border-box; }
 
+html, body { background: var(--bg); }
+
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--text);
   font-family: "Times New Roman", Times, serif;
   font-size: 17px;
   line-height: 1.4;
+  text-transform: lowercase;
 }
+
+/* form controls don't inherit fonts by default */
+input, textarea, button { font: inherit; text-transform: inherit; color: inherit; }
 
 a { color: var(--link); }
 a:visited { color: var(--visited); }
@@ -37,14 +44,15 @@ hr {
 }
 
 img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
 
 /* ---------- Header: name top left ---------- */
 
 .top {
   padding: var(--gap);
-  text-align: left;
   font-size: 2em;
   font-weight: bold;
+  font-style: italic;
   line-height: 1.1;
 }
 .top a, .top a:visited { color: var(--name); text-decoration: underline; }
@@ -56,33 +64,91 @@ main {
   max-width: 1300px;
 }
 
-/* Landing: plain list of projects */
+main h2 { font-size: 1.15em; margin: 0 0 0.6em; }
+
+/* Landing: plain list of links */
 .list { margin: 0; line-height: 1.6; }
 
-main h2 { font-size: 1.15em; margin: 0 0 0.3em; }
+/* ---------- Project pages: one photo at a time ---------- */
 
-/* Project pages: stacked plates */
-.plates figure { margin: 0 0 56px; }
-.plates img { max-height: 88vh; width: auto; }
-.plates figcaption { margin-top: 0.4em; font-size: 0.85em; color: var(--muted); }
-.plates .pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
+body.project {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
 }
-.plates .pair img { width: 100%; max-height: none; }
+body.project .top { flex: none; }
 
-.pager { display: flex; justify-content: space-between; gap: 1em; }
+.viewer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gap) var(--gap);
+}
 
-/* CV page */
-.cv { max-width: 36em; }
+.stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  user-select: none;
+}
+/* before the script runs (or without it), photos simply stack */
+.viewer:not(.ready) .stage { overflow-y: auto; }
+.viewer:not(.ready) .stage img { height: auto; margin-bottom: var(--gap); }
+.viewer.ready .stage { cursor: pointer; }
+
+.bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.4em;
+  padding-top: 0.8em;
+}
+.bar button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.bar .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- CV + contact ---------- */
+
+.cv, .contact { max-width: 36em; }
 .cv h3 { font-size: 1em; margin: 1.6em 0 0.3em; }
 .cv p { margin: 0 0 0.8em; }
+
+.contact label { display: block; margin: 1em 0 0.2em; }
+.contact input, .contact textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--bg);
+  font-size: 17px;
+}
+.contact textarea { min-height: 9em; resize: vertical; }
+.contact button {
+  margin-top: 1em;
+  padding: 4px 14px;
+  border: 1px solid var(--text);
+  background: var(--bg);
+  cursor: pointer;
+}
+.contact .note { color: var(--muted); }
 
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
   :root { --gap: 16px; }
-  .plates .pair { grid-template-columns: 1fr; }
-  .plates img { width: 100%; max-height: none; }
+  .top { font-size: 1.7em; }
 }

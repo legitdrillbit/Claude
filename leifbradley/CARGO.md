@@ -13,15 +13,25 @@ Put "Leif Bradley" in Cargo's site header (or make a page pinned to the *top*, s
 The `.top` rule in `style.css` shows the look: large, bold and underlined, in the `--name` colour.
 
 ## 3. Pages
-Make one Cargo page for each file: `index`, `nova`, `editorial`, `repertoire` and `cv`.
+Make one Cargo page for each file: `index`, `nova`, `editorial`, `repertoire`, `cv` and `contact`.
 In each page's HTML/code view, paste only what's inside `<main> … </main>`.
 Set `index` as the homepage.
 Change links like `nova.html` to Cargo's page URLs (usually `/nova`).
 
-## 4. Photos
-Upload your photos into each project page, and replace the `images/placeholder-*.svg` tags with the uploaded images.
-Use one image per `<figure>`, or `<figure class="pair">` for two side by side.
+On the `index` page, the `secret` line links nowhere for now.
+Once secret has a domain, replace `#secret` with its address.
+
+## 4. Photos (nova, editorial, repertoire)
+Each project page shows one photo at a time, with previous/next and no scrolling.
+Here that's done by `viewer.js`. Cargo may not run your own scripts, so in Cargo use its built-in **slideshow** gallery instead.
+1. Upload the photos into the page.
+2. Set the gallery to a slideshow with click-to-advance and previous/next arrows or text.
 Fill in `alt` text with a short description of each photo.
+
+## 4b. Contact form
+The form in `contact.html` isn't connected to anything, so it doesn't send yet.
+In Cargo, either use Cargo's own form or contact block, or put a form service's address (e.g. Formspree) in the form's `action=""`.
+Replace `you@example.com` with your real email on the CV and contact pages.
 
 ## 5. Domain
 In Cargo's site settings, under **Domain**, add `leifbradley.com` (this needs a paid Cargo plan).

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>contact — leif bradley</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><a href="index.html">leif bradley</a></header>
+
+<main>
+<div class="contact">
+<h2>contact</h2>
+<p>use the form below, or email <a href="mailto:you@example.com">you@example.com</a>.</p>
+
+<!-- not connected yet: set action="" to your form service (or use Cargo's own form) -->
+<form id="contact-form" action="" method="post">
+<label for="cf-name">name</label>
+<input id="cf-name" name="name" type="text" autocomplete="name" required>
+<label for="cf-email">email</label>
+<input id="cf-email" name="email" type="email" autocomplete="email" required>
+<label for="cf-message">message</label>
+<textarea id="cf-message" name="message" required></textarea>
+<button type="submit">send</button>
+<p class="note" id="cf-note" hidden>this form isn't connected yet, so nothing was sent. email you@example.com instead.</p>
+</form>
+
+<script>
+{
+  const form = document.getElementById("contact-form");
+  form.addEventListener("submit", (e) => {
+    if (!form.getAttribute("action")) {
+      e.preventDefault();
+      document.getElementById("cf-note").hidden = false;
+    }
+  });
+}
+</script>
+</div>
+</main>
+
+</body>
+</html>
